@@ -17,7 +17,9 @@ local parsers = {
 	"yaml",
 }
 
-ts.install(parsers)
+if vim.fn.hostname() ~= "rpiserver" then
+	ts.install(parsers)
+end
 
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = parsers,

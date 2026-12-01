@@ -13,7 +13,12 @@ vim.api.nvim_create_autocmd("PackChanged", {
 			if not ev.data.active then
 				vim.cmd.packadd("fff.nvim")
 			end
-			require("fff.download").download_or_build_binary()
+			local download = require("fff.download")
+			if vim.fn.hostname() == "rpiserver" then
+				download.download_binary()
+			else
+				download.download_or_build_binary()
+			end
 		end
 	end,
 })

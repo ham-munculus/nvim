@@ -20,7 +20,7 @@ local capabilities = require("cmp_nvim_lsp").default_capabilities()
 require("mason").setup()
 
 require("mason-lspconfig").setup({
-	ensure_installed = {
+	ensure_installed = vim.fn.hostname() ~= "rpiserver" and {
 		"lua_ls",
 		"rust_analyzer",
 		"gopls",
@@ -28,7 +28,7 @@ require("mason-lspconfig").setup({
 		"tailwindcss",
 		"basedpyright",
 		"ruff",
-	},
+	} or {},
 })
 
 vim.diagnostic.config({
