@@ -6,6 +6,13 @@ require("fff").setup({
 		status_text_color = true,
 	},
 })
+local on_server = vim.fn.hostname() == "rpiserver"
+local download = require("fff.download")
+-- vim.pack.add has already fired the install event on a fresh checkout.
+if on_server and vim.fn.filereadable(download.get_binary_path()) == 0 then
+	download.download_binary()
+end
+
 vim.api.nvim_create_autocmd("PackChanged", {
 	callback = function(ev)
 		local name, kind = ev.data.spec.name, ev.data.kind
@@ -13,8 +20,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 			if not ev.data.active then
 				vim.cmd.packadd("fff.nvim")
 			end
-			local download = require("fff.download")
-			if vim.fn.hostname() == "rpiserver" then
+			if on_server then
 				download.download_binary()
 			else
 				download.download_or_build_binary()
