@@ -27,8 +27,10 @@ vo.expandtab = true
 vo.autoindent = true
 vo.smartindent = true
 
+-- clipboard: every yank/delete/put uses the system clipboard ("+")
+vo.clipboard = "unnamedplus"
+
 --search
--- vo.clipboard:append("unnamedplus")
 vo.ignorecase = true
 vo.smartcase = true
 vo.incsearch = true
@@ -59,6 +61,4 @@ if vim.fn.has("wsl") == 1 then
 		},
 		cache_enabled = 0,
 	}
-
-	vim.opt.clipboard = "unnamedplus"
 end
